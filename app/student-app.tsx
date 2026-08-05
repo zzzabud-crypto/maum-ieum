@@ -192,7 +192,7 @@ export function StudentApp() {
     setSaving(true);
     setFormError("");
     try {
-      if (!isDemoMode) await submitStudentRecord(session.token, "learningNote", note);
+      if (!isDemoMode) await submitStudentRecord(session.token, "learningNote", note as Record<string, unknown>);
       let ownNotes: LearningNote[];
       if (isDemoMode) {
         const allNotes = readDemoLearningNotes(demoClassroom.learningNotes);
